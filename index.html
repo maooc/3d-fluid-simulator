@@ -14,12 +14,26 @@
         <p>基于粒子系统的流体模拟</p>
         
         <div class="control-group">
-            <label>模拟模式</label>
-            <select id="simMode">
+            <label>交互模式</label>
+            <select id="interactionMode">
+                <option value="view">观察模式</option>
+                <option value="emitter">创建发射源</option>
+                <option value="obstacle">设置障碍物</option>
+                <option value="direction">调整流向</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>流体预设</label>
+            <select id="presetSelect">
                 <option value="water">水流</option>
                 <option value="smoke">烟雾</option>
                 <option value="fire">火焰</option>
                 <option value="galaxy">星系</option>
+                <option value="honey">蜂蜜</option>
+                <option value="lava">岩浆</option>
+                <option value="nebula">星云</option>
+                <option value="fireworks">烟花</option>
             </select>
         </div>
         
@@ -50,12 +64,23 @@
         <div class="control-group">
             <button id="pauseBtn" class="btn active">暂停/继续</button>
         </div>
+        
+        <div class="control-group">
+            <button id="clearObstaclesBtn" class="btn btn-secondary">清除障碍物</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="clearEmittersBtn" class="btn btn-secondary">清除发射源</button>
+        </div>
     </div>
     
     <div id="info">
         <span id="particleInfo">粒子: 0</span>
         <span id="fps">FPS: 0</span>
+        <span id="modeInfo">模式: 观察</span>
     </div>
+    
+    <div id="tooltip"></div>
     
     <script type="module" src="src/main.js"></script>
 </body>
