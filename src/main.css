@@ -30,6 +30,22 @@ body {
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     max-width: 280px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+#controls::-webkit-scrollbar {
+    width: 6px;
+}
+
+#controls::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+#controls::-webkit-scrollbar-thumb {
+    background: rgba(0, 188, 212, 0.5);
+    border-radius: 3px;
 }
 
 #controls h2 {
@@ -76,6 +92,16 @@ body {
     background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
 }
 
+.btn-secondary {
+    background: linear-gradient(135deg, #666 0%, #444 100%);
+    font-size: 12px;
+    padding: 8px 16px;
+}
+
+.btn-secondary:hover {
+    box-shadow: 0 5px 20px rgba(100, 100, 100, 0.4);
+}
+
 select {
     width: 100%;
     padding: 8px;
@@ -110,6 +136,70 @@ input[type="range"] {
     gap: 20px;
 }
 
-#particleInfo, #fps {
+#particleInfo, #fps, #modeInfo {
     color: #00bcd4;
+}
+
+#tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 200;
+    display: none;
+    border: 1px solid rgba(0, 188, 212, 0.5);
+    max-width: 200px;
+}
+
+.emitter-marker {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 255, 255, 0.8) 0%, rgba(0, 188, 212, 0.3) 100%);
+    border: 2px solid rgba(0, 255, 255, 1);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.obstacle-marker {
+    background: rgba(255, 100, 100, 0.3);
+    border: 2px solid rgba(255, 100, 100, 0.8);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+.preset-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.preset-badge.honey {
+    background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+}
+
+.preset-badge.lava {
+    background: linear-gradient(135deg, #FF5722 0%, #BF360C 100%);
+}
+
+.preset-badge.nebula {
+    background: linear-gradient(135deg, #9C27B0 0%, #4A148C 100%);
+}
+
+.preset-badge.fireworks {
+    background: linear-gradient(135deg, #E91E63 0%, #880E4F 100%);
 }
