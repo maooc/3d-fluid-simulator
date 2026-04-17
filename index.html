@@ -14,48 +14,78 @@
         <p>基于粒子系统的流体模拟</p>
         
         <div class="control-group">
-            <label>模拟模式</label>
-            <select id="simMode">
-                <option value="water">水流</option>
-                <option value="smoke">烟雾</option>
-                <option value="fire">火焰</option>
-                <option value="galaxy">星系</option>
+            <label>流体预设</label>
+            <select id="presetSelect">
+                <option value="water">水流 (Water)</option>
+                <option value="smoke">烟雾 (Smoke)</option>
+                <option value="fire">火焰 (Fire)</option>
+                <option value="galaxy">星系 (Galaxy)</option>
+                <option value="honey">蜂蜜 (Honey)</option>
+                <option value="lava">岩浆 (Lava)</option>
+                <option value="nebula">星云 (Nebula)</option>
+                <option value="fireworks">烟花 (Fireworks)</option>
             </select>
         </div>
         
         <div class="control-group">
-            <label>粒子数量</label>
-            <input type="range" id="particleCount" min="1000" max="20000" step="1000" value="8000">
+            <label>交互模式</label>
+            <select id="interactionMode">
+                <option value="view">视角控制</option>
+                <option value="emitter">创建发射源</option>
+                <option value="obstacle">设置障碍物</option>
+                <option value="flow">调整流向</option>
+                <option value="delete">删除对象</option>
+            </select>
         </div>
         
         <div class="control-group">
-            <label>重力强度</label>
-            <input type="range" id="gravity" min="0" max="2" step="0.1" value="0.5">
+            <label>粒子数量: <span id="particleCountValue">8000</span></label>
+            <input type="range" id="particleCount" min="1000" max="50000" step="1000" value="8000">
         </div>
         
         <div class="control-group">
-            <label>粘度</label>
+            <label>重力强度: <span id="gravityValue">0.5</span></label>
+            <input type="range" id="gravity" min="0" max="3" step="0.1" value="0.5">
+        </div>
+        
+        <div class="control-group">
+            <label>粘度: <span id="viscosityValue">0.3</span></label>
             <input type="range" id="viscosity" min="0" max="1" step="0.05" value="0.3">
         </div>
         
         <div class="control-group">
-            <label>湍流强度</label>
-            <input type="range" id="turbulence" min="0" max="1" step="0.05" value="0.4">
+            <label>湍流强度: <span id="turbulenceValue">0.4</span></label>
+            <input type="range" id="turbulence" min="0" max="2" step="0.05" value="0.4">
         </div>
         
         <div class="control-group">
+            <label>粒子大小: <span id="particleSizeValue">0.3</span></label>
+            <input type="range" id="particleSize" min="0.1" max="2" step="0.1" value="0.3">
+        </div>
+        
+        <div class="control-group">
+            <label>发射速率: <span id="emissionRateValue">100</span></label>
+            <input type="range" id="emissionRate" min="0" max="500" step="10" value="100">
+        </div>
+        
+        <div class="control-group buttons-row">
             <button id="resetBtn" class="btn">重置模拟</button>
+            <button id="pauseBtn" class="btn active">暂停/继续</button>
         </div>
         
-        <div class="control-group">
-            <button id="pauseBtn" class="btn active">暂停/继续</button>
+        <div class="control-group buttons-row">
+            <button id="clearEmittersBtn" class="btn secondary">清除发射源</button>
+            <button id="clearObstaclesBtn" class="btn secondary">清除障碍物</button>
         </div>
     </div>
     
     <div id="info">
         <span id="particleInfo">粒子: 0</span>
         <span id="fps">FPS: 0</span>
+        <span id="modeInfo">模式: 视角控制</span>
     </div>
+    
+    <div id="tooltip"></div>
     
     <script type="module" src="src/main.js"></script>
 </body>
