@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D流体模拟器</title>
+    <link rel="stylesheet" href="src/main.css">
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="controls">
+        <h2>3D流体模拟器</h2>
+        <p>基于粒子系统的流体模拟</p>
+        
+        <div class="control-group">
+            <label>模拟模式</label>
+            <select id="simMode">
+                <option value="water">水流</option>
+                <option value="smoke">烟雾</option>
+                <option value="fire">火焰</option>
+                <option value="galaxy">星系</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>粒子数量</label>
+            <input type="range" id="particleCount" min="1000" max="20000" step="1000" value="8000">
+        </div>
+        
+        <div class="control-group">
+            <label>重力强度</label>
+            <input type="range" id="gravity" min="0" max="2" step="0.1" value="0.5">
+        </div>
+        
+        <div class="control-group">
+            <label>粘度</label>
+            <input type="range" id="viscosity" min="0" max="1" step="0.05" value="0.3">
+        </div>
+        
+        <div class="control-group">
+            <label>湍流强度</label>
+            <input type="range" id="turbulence" min="0" max="1" step="0.05" value="0.4">
+        </div>
+        
+        <div class="control-group">
+            <button id="resetBtn" class="btn">重置模拟</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="pauseBtn" class="btn active">暂停/继续</button>
+        </div>
+    </div>
+    
+    <div id="info">
+        <span id="particleInfo">粒子: 0</span>
+        <span id="fps">FPS: 0</span>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
