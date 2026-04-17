@@ -11,16 +11,46 @@
     
     <div id="controls">
         <h2>3D流体模拟器</h2>
-        <p>基于粒子系统的流体模拟</p>
+        <p>基于粒子系统的交互式流体模拟</p>
+        
+        <div class="section-divider">
+            <span>流体预设</span>
+        </div>
         
         <div class="control-group">
-            <label>模拟模式</label>
-            <select id="simMode">
-                <option value="water">水流</option>
-                <option value="smoke">烟雾</option>
-                <option value="fire">火焰</option>
-                <option value="galaxy">星系</option>
+            <label>预设模板</label>
+            <select id="fluidPreset">
+                <option value="water">💧 清水</option>
+                <option value="honey">🍯 蜂蜜</option>
+                <option value="magma">🌋 岩浆</option>
+                <option value="nebula">🌌 星云</option>
+                <option value="fireworks">🎆 烟花</option>
+                <option value="smoke">💨 烟雾</option>
+                <option value="fire">🔥 火焰</option>
+                <option value="galaxy">🪐 星系</option>
             </select>
+        </div>
+        
+        <div class="section-divider">
+            <span>交互控制</span>
+        </div>
+        
+        <div class="control-group">
+            <label>交互模式</label>
+            <select id="interactionMode">
+                <option value="emitter">🟢 发射源 - 点击创建</option>
+                <option value="obstacle">🔴 障碍物 - 拖拽创建</option>
+                <option value="flow">🟡 流向箭头 - 拖拽设置</option>
+            </select>
+            <small class="hint">右键清除所有交互元素</small>
+        </div>
+        
+        <div class="button-group">
+            <button id="clearInteractionsBtn" class="btn btn-secondary">清除交互</button>
+        </div>
+        
+        <div class="section-divider">
+            <span>参数调节</span>
         </div>
         
         <div class="control-group">
@@ -30,7 +60,7 @@
         
         <div class="control-group">
             <label>重力强度</label>
-            <input type="range" id="gravity" min="0" max="2" step="0.1" value="0.5">
+            <input type="range" id="gravity" min="-1" max="2" step="0.1" value="0.5">
         </div>
         
         <div class="control-group">
@@ -43,12 +73,22 @@
             <input type="range" id="turbulence" min="0" max="1" step="0.05" value="0.4">
         </div>
         
-        <div class="control-group">
-            <button id="resetBtn" class="btn">重置模拟</button>
+        <div class="section-divider">
+            <span>操作</span>
         </div>
         
-        <div class="control-group">
-            <button id="pauseBtn" class="btn active">暂停/继续</button>
+        <div class="button-group">
+            <button id="resetBtn" class="btn">重置模拟</button>
+            <button id="pauseBtn" class="btn btn-secondary active">暂停/继续</button>
+        </div>
+        
+        <div class="tips">
+            <p><strong>操作提示:</strong></p>
+            <ul>
+                <li>鼠标左键拖拽旋转视角</li>
+                <li>滚轮缩放</li>
+                <li>选择交互模式后在场景中点击/拖拽</li>
+            </ul>
         </div>
     </div>
     
