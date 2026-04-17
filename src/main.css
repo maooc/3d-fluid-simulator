@@ -22,14 +22,30 @@ body {
     position: fixed;
     top: 20px;
     left: 20px;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.85);
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 12px;
     color: #fff;
     z-index: 100;
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    max-width: 280px;
+    max-width: 300px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+#controls::-webkit-scrollbar {
+    width: 6px;
+}
+
+#controls::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+#controls::-webkit-scrollbar-thumb {
+    background: rgba(0, 188, 212, 0.5);
+    border-radius: 3px;
 }
 
 #controls h2 {
@@ -55,14 +71,28 @@ body {
     color: #ccc;
 }
 
+.control-group label span {
+    color: #00bcd4;
+    font-weight: bold;
+}
+
+.buttons-row {
+    display: flex;
+    gap: 10px;
+}
+
+.buttons-row .btn {
+    flex: 1;
+}
+
 .btn {
     background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
     color: white;
     border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    padding: 10px 15px;
+    border-radius: 6px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
     transition: all 0.3s;
     width: 100%;
 }
@@ -76,6 +106,16 @@ body {
     background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
 }
 
+.btn.secondary {
+    background: linear-gradient(135deg, #666 0%, #444 100%);
+    font-size: 11px;
+    padding: 8px 10px;
+}
+
+.btn.secondary:hover {
+    box-shadow: 0 5px 20px rgba(100, 100, 100, 0.4);
+}
+
 select {
     width: 100%;
     padding: 8px;
@@ -83,33 +123,113 @@ select {
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.1);
     color: #fff;
-    font-size: 14px;
+    font-size: 13px;
+    cursor: pointer;
 }
 
 select option {
-    background: #000;
+    background: #1a1a2e;
     color: #fff;
+}
+
+select:focus {
+    outline: none;
+    border-color: #00bcd4;
 }
 
 input[type="range"] {
     width: 100%;
     margin-top: 5px;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #00bcd4;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
 }
 
 #info {
     position: fixed;
     top: 20px;
     right: 20px;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.7);
     padding: 10px 15px;
-    border-radius: 5px;
+    border-radius: 8px;
     color: #fff;
     font-size: 12px;
     z-index: 100;
     display: flex;
     gap: 20px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-#particleInfo, #fps {
+#particleInfo, #fps, #modeInfo {
     color: #00bcd4;
+}
+
+#modeInfo {
+    color: #ff9800;
+}
+
+#tooltip {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.9);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 200;
+    display: none;
+    border: 1px solid rgba(0, 188, 212, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.emitter-indicator {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #00ff00;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* 拖拽时的视觉反馈 */
+.dragging {
+    cursor: crosshair !important;
+}
+
+.dragging-emitter {
+    cursor: copy !important;
+}
+
+.dragging-obstacle {
+    cursor: no-drop !important;
+}
+
+.dragging-flow {
+    cursor: move !important;
 }
